@@ -1,0 +1,284 @@
+{
+  "pipeline_config": {
+    "document_path": "/home/kpit/Documents/practiceRag/minisense/data/product_faq.txt",
+    "chunking_strategy": "sentence_aware",
+    "chunk_size": 300,
+    "chunk_overlap": 50,
+    "top_k": 5,
+    "total_chunks": 23
+  },
+  "chunks_overview": [
+    {
+      "chunk_id": "chunk_0000",
+      "size": 71,
+      "preview": "GreenLeaf Bistro \u2014 Customer Experience FAQ\n\n=== Business Background ===..."
+    },
+    {
+      "chunk_id": "chunk_0001",
+      "size": 306,
+      "preview": "stomer Experience FAQ\n\n=== Business Background ===\n\nQ: What is GreenLeaf Bistro?..."
+    },
+    {
+      "chunk_id": "chunk_0002",
+      "size": 283,
+      "preview": "at food should nourish both people and the planet.\n\nQ: How many locations do you..."
+    },
+    {
+      "chunk_id": "chunk_0003",
+      "size": 284,
+      "preview": "e Oswego by Q2 2027.\n\n=== Menu & Popular Items ===\n\nQ: What are your most popula..."
+    },
+    {
+      "chunk_id": "chunk_0004",
+      "size": 449,
+      "preview": "rmers, especially during spring and summer months.\n\nQ: Do you offer vegan, glute..."
+    },
+    {
+      "chunk_id": "chunk_0005",
+      "size": 311,
+      "preview": "t the detailed ingredient binder at each location.\n\nQ: Do you change the menu se..."
+    },
+    {
+      "chunk_id": "chunk_0006",
+      "size": 369,
+      "preview": "website and social media two weeks before launch.\n\nQ: What is your approach to m..."
+    },
+    {
+      "chunk_id": "chunk_0007",
+      "size": 304,
+      "preview": "andards.\n\n=== Customer Experience & Wait Times ===\n\nQ: What is your average wait..."
+    },
+    {
+      "chunk_id": "chunk_0008",
+      "size": 315,
+      "preview": "-time estimates so customers can plan accordingly.\n\nQ: How do you manage peak ho..."
+    },
+    {
+      "chunk_id": "chunk_0009",
+      "size": 328,
+      "preview": "ng lunch and dinner rushes to keep orders flowing.\n\nQ: How do you handle complai..."
+    },
+    {
+      "chunk_id": "chunk_0010",
+      "size": 260,
+      "preview": "tterns are reviewed weekly by the operations team.\n\nQ: What is your CSAT target?..."
+    },
+    {
+      "chunk_id": "chunk_0011",
+      "size": 344,
+      "preview": "ds are shared with all staff during team meetings.\n\nQ: How do you collect custom..."
+    },
+    {
+      "chunk_id": "chunk_0012",
+      "size": 335,
+      "preview": "every Monday.\n\n=== Delivery & Online Ordering ===\n\nQ: Do you offer delivery and ..."
+    },
+    {
+      "chunk_id": "chunk_0013",
+      "size": 297,
+      "preview": "uble loyalty points.\n\n=== Loyalty & Promotions ===\n\nQ: Do you have a loyalty or ..."
+    },
+    {
+      "chunk_id": "chunk_0014",
+      "size": 253,
+      "preview": "rthday and early access to seasonal menu launches.\n\nQ: Do you offer gift cards?\n..."
+    },
+    {
+      "chunk_id": "chunk_0015",
+      "size": 412,
+      "preview": "line. They never expire.\n\n=== Pricing Strategy ===\n\nQ: How is your pricing struc..."
+    },
+    {
+      "chunk_id": "chunk_0016",
+      "size": 250,
+      "preview": "aintaining value. === Staff Training & Hiring ===\n\nQ: What are your hiring and t..."
+    },
+    {
+      "chunk_id": "chunk_0017",
+      "size": 228,
+      "preview": "We prioritize hiring from the local community and offer competitive wages starti..."
+    },
+    {
+      "chunk_id": "chunk_0018",
+      "size": 339,
+      "preview": "g techniques. === Cleanliness, Health & Safety ===\n\nQ: What are your cleanliness..."
+    },
+    {
+      "chunk_id": "chunk_0019",
+      "size": 340,
+      "preview": "sanitization logs are maintained for every shift.\n\nQ: Are you health and safety ..."
+    },
+    {
+      "chunk_id": "chunk_0020",
+      "size": 406,
+      "preview": "le upon request.\n\n=== Sustainability Practices ===\n\nQ: What sustainability initi..."
+    },
+    {
+      "chunk_id": "chunk_0021",
+      "size": 377,
+      "preview": "erified carbon credits.\n\n=== Catering Services ===\n\nQ: Do you offer catering?\nA:..."
+    },
+    {
+      "chunk_id": "chunk_0022",
+      "size": 346,
+      "preview": "ng the events team.\n\n=== Community Involvement ===\n\nQ: How is GreenLeaf involved..."
+    }
+  ],
+  "evaluations": [
+    {
+      "question_id": 1,
+      "question": "What is GreenLeaf Bistro's CSAT target and what happens when scores fall below it?",
+      "category": "Direct FAQ lookup",
+      "retrieval_time_sec": 0.0186,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "chunk_0001",
+          "score": 0.4756,
+          "text": "stomer Experience FAQ\n\n=== Business Background ===\n\nQ: What is GreenLeaf Bistro?\nA: GreenLeaf Bistro is a fast-casual restaurant founded in 2019 with a mission to serve fresh, locally sourced, and health-conscious meals at accessible prices. We believe great food should nourish both people and the planet."
+        },
+        {
+          "chunk_id": "chunk_0000",
+          "score": 0.4623,
+          "text": "GreenLeaf Bistro \u2014 Customer Experience FAQ\n\n=== Business Background ==="
+        },
+        {
+          "chunk_id": "chunk_0010",
+          "score": 0.3842,
+          "text": "tterns are reviewed weekly by the operations team.\n\nQ: What is your CSAT target?\nA: We aim for a CSAT of 4.5+ out of 5.0. Scores below 4.0 trigger a root-cause review with the operations team. Monthly CSAT trends are shared with all staff during team meetings."
+        },
+        {
+          "chunk_id": "chunk_0013",
+          "score": 0.3605,
+          "text": "uble loyalty points.\n\n=== Loyalty & Promotions ===\n\nQ: Do you have a loyalty or rewards program?\nA: Our GreenLeaf Rewards program awards 1 point per dollar spent. At 75 points, members earn a $5 reward. Members also receive a free item on their birthday and early access to seasonal menu launches."
+        },
+        {
+          "chunk_id": "chunk_0022",
+          "score": 0.2828,
+          "text": "ng the events team.\n\n=== Community Involvement ===\n\nQ: How is GreenLeaf involved in the community?\nA: We donate unsold food daily to Portland Rescue Mission, sponsor two local youth sports teams, and host quarterly \"Community Table\" events where 100% of proceeds go to local food banks. In 2024, we contributed over $25,000 to community programs."
+        }
+      ],
+      "expected_topics": [
+        "CSAT",
+        "target",
+        "4.5",
+        "root-cause review",
+        "operations"
+      ],
+      "topics_found": [
+        "CSAT",
+        "target",
+        "4.5",
+        "root-cause review",
+        "operations"
+      ],
+      "topics_missed": [],
+      "topic_coverage": 100.0,
+      "commentary": "STRENGTHS: Retrieval performed well for this Direct FAQ lookup query, covering 5/5 expected topics.  The chunking strategy preserved key information about CSAT, target, 4.5. "
+    },
+    {
+      "question_id": 2,
+      "question": "How does the restaurant handle food quality complaints and what is the typical wait time during peak hours?",
+      "category": "Multi-fact retrieval",
+      "retrieval_time_sec": 0.0084,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "chunk_0009",
+          "score": 0.5281,
+          "text": "ng lunch and dinner rushes to keep orders flowing.\n\nQ: How do you handle complaints?\nA: All complaints are escalated to the shift manager within 15 minutes. Refunds or replacements are offered for quality issues. Every complaint is logged in our incident tracking system, and patterns are reviewed weekly by the operations team."
+        },
+        {
+          "chunk_id": "chunk_0008",
+          "score": 0.4804,
+          "text": "-time estimates so customers can plan accordingly.\n\nQ: How do you manage peak hours?\nA: During peak periods we increase staffing by 40%, activate a second prep line, and encourage mobile pre-ordering to reduce congestion. A dedicated expeditor role is assigned during lunch and dinner rushes to keep orders flowing."
+        },
+        {
+          "chunk_id": "chunk_0007",
+          "score": 0.4211,
+          "text": "andards.\n\n=== Customer Experience & Wait Times ===\n\nQ: What is your average wait time?\nA: We target under 10 minutes for counter orders during off-peak hours. Peak hours (12\u20131 PM, 6\u20138 PM) may see 15\u201320 minute waits. Our digital queue system provides real-time estimates so customers can plan accordingly."
+        },
+        {
+          "chunk_id": "chunk_0015",
+          "score": 0.3885,
+          "text": "line. They never expire.\n\n=== Pricing Strategy ===\n\nQ: How is your pricing structured?\nA: Entrees range from $9 to $16, with most items priced between $10 and $13. We position ourselves as affordable premium \u2014 higher quality than traditional fast food, but below full-service restaurant pricing. We review prices semi-annually to reflect ingredient costs while maintaining value.\n\n=== Staff Training & Hiring ==="
+        },
+        {
+          "chunk_id": "chunk_0006",
+          "score": 0.3862,
+          "text": "website and social media two weeks before launch.\n\nQ: What is your approach to menu sourcing?\nA: We partner with 12 local farms and suppliers within a 100-mile radius. All produce is organic or pesticide-free where possible. Our coffee beans are fair-trade certified, and our seafood meets Marine Stewardship Council standards.\n\n=== Customer Experience & Wait Times ==="
+        }
+      ],
+      "expected_topics": [
+        "complaints",
+        "shift manager",
+        "15 minutes",
+        "peak hours",
+        "15-20 minutes"
+      ],
+      "topics_found": [
+        "complaints",
+        "shift manager",
+        "15 minutes",
+        "peak hours"
+      ],
+      "topics_missed": [
+        "15-20 minutes"
+      ],
+      "topic_coverage": 80.0,
+      "commentary": "STRENGTHS: Retrieval performed well for this Multi-fact retrieval query, covering 4/5 expected topics.  The chunking strategy preserved key information about complaints, shift manager, 15 minutes.  GAPS: Failed to surface information about: 15-20 minutes.  This is expected for multi-fact queries \u2014 sentence-aware chunking may place different facts in separate chunks, and the top-k results may not capture all relevant sections. Increasing top_k or using query decomposition could help."
+    },
+    {
+      "question_id": 3,
+      "question": "What sustainability practices does GreenLeaf follow and do they offer catering for corporate events?",
+      "category": "Cross-section retrieval",
+      "retrieval_time_sec": 0.0081,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "chunk_0000",
+          "score": 0.6286,
+          "text": "GreenLeaf Bistro \u2014 Customer Experience FAQ\n\n=== Business Background ==="
+        },
+        {
+          "chunk_id": "chunk_0022",
+          "score": 0.5994,
+          "text": "ng the events team.\n\n=== Community Involvement ===\n\nQ: How is GreenLeaf involved in the community?\nA: We donate unsold food daily to Portland Rescue Mission, sponsor two local youth sports teams, and host quarterly \"Community Table\" events where 100% of proceeds go to local food banks. In 2024, we contributed over $25,000 to community programs."
+        },
+        {
+          "chunk_id": "chunk_0001",
+          "score": 0.5715,
+          "text": "stomer Experience FAQ\n\n=== Business Background ===\n\nQ: What is GreenLeaf Bistro?\nA: GreenLeaf Bistro is a fast-casual restaurant founded in 2019 with a mission to serve fresh, locally sourced, and health-conscious meals at accessible prices. We believe great food should nourish both people and the planet."
+        },
+        {
+          "chunk_id": "chunk_0021",
+          "score": 0.5564,
+          "text": "erified carbon credits.\n\n=== Catering Services ===\n\nQ: Do you offer catering?\nA: Yes. We cater events for groups of 10 to 200 people. Our catering menu includes build-your-own bowl bars, platter assortments, and beverage packages. Orders require 48 hours advance notice and can be placed through our catering portal or by calling the events team.\n\n=== Community Involvement ==="
+        },
+        {
+          "chunk_id": "chunk_0020",
+          "score": 0.5368,
+          "text": "le upon request.\n\n=== Sustainability Practices ===\n\nQ: What sustainability initiatives do you have?\nA: We use 100% compostable packaging, have eliminated single-use plastics, and divert over 80% of waste from landfills through composting and recycling programs. Our flagship location runs on 50% renewable energy, and we offset delivery emissions through verified carbon credits.\n\n=== Catering Services ==="
+        }
+      ],
+      "expected_topics": [
+        "sustainability",
+        "catering",
+        "corporate",
+        "eco-friendly"
+      ],
+      "topics_found": [
+        "sustainability",
+        "catering"
+      ],
+      "topics_missed": [
+        "corporate",
+        "eco-friendly"
+      ],
+      "topic_coverage": 50.0,
+      "commentary": "MIXED: Partial success \u2014 found 2 of 4 expected topics.  GAPS: Failed to surface information about: corporate, eco-friendly.  Cross-section queries spanning disparate FAQ sections are inherently challenging for embedding-based retrieval. Consider query expansion or multi-query retrieval strategies."
+    }
+  ],
+  "overall_summary": {
+    "average_topic_coverage": 76.7,
+    "total_questions_evaluated": 3,
+    "pipeline_assessment": "Adequate"
+  }
+}

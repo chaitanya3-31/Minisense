@@ -1,0 +1,26 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Vector database (289MB binary files)
+vector_store/
+minisense/data/survey_responses.json
+
+# Local env files (credentials)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# OS/IDE metadata
+.DS_Store
+.vscode/
+.idea/
+
+# Zip / archives
+*.zip
+*.tar.gz
+*.tgz

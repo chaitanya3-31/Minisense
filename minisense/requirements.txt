@@ -1,0 +1,22 @@
+# Core dependencies
+fastapi>=0.104.0
+uvicorn>=0.24.0
+pydantic>=2.5.0
+
+# LLM & Embeddings
+openai>=1.6.0
+
+# RAG dependencies
+chromadb>=0.4.22
+
+# Utilities
+python-dotenv>=1.0.0
+
+# ── Optional: Fine-tuning (GPU machine only) ──
+# torch>=2.1.0
+# transformers>=4.36.0
+# peft>=0.7.0
+# bitsandbytes>=0.41.0
+# trl>=0.7.0
+# datasets>=2.16.0
+# accelerate>=0.25.0

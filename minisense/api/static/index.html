@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiniSense — Survey Analysis Agent</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar Control Panel -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">M</div>
+        <div class="brand-name">
+          <h1>MiniSense</h1>
+          <p>Multi-Agent Survey Analytics</p>
+        </div>
+      </div>
+      
+      <!-- Query Submission Box -->
+      <div class="query-box">
+        <label class="section-title">Ask a Business Question</label>
+        <div class="query-input-wrapper">
+          <textarea id="questionInput" placeholder="e.g., What are the top 3 complaints this month and how do they compare to last month?"></textarea>
+        </div>
+        <button id="submitBtn" class="btn-submit">
+          <i data-lucide="sparkles"></i> Analyze Survey Data
+        </button>
+      </div>
+      
+      <!-- Query Presets -->
+      <div class="presets">
+        <span class="section-title">Preset Questions</span>
+        <button class="preset-btn" data-question="What are the top 3 complaints this month and how do they compare to last month?">
+          Top Complaints MoM
+        </button>
+        <button class="preset-btn" data-question="What is the overall CSAT score and how does it vary by business?">
+          Overall CSAT & Variation
+        </button>
+        <button class="preset-btn" data-question="What are the most praised aspects of customer experience?">
+          Top Praises & Experience
+        </button>
+      </div>
+      
+      <!-- Agent Execution Status Board -->
+      <div class="agent-flow">
+        <span class="section-title">Agent Execution Flow</span>
+        
+        <div class="agent-node pending" id="node-orchestrator">
+          <div class="agent-dot">O</div>
+          <div class="agent-info">
+            <h4>Orchestrator Agent</h4>
+            <p id="status-orchestrator">Idle</p>
+          </div>
+        </div>
+        
+        <div class="agent-node pending" id="node-data">
+          <div class="agent-dot">D</div>
+          <div class="agent-info">
+            <h4>DataAgent</h4>
+            <p id="status-data">Idle</p>
+          </div>
+        </div>
+        
+        <div class="agent-node pending" id="node-rag">
+          <div class="agent-dot">R</div>
+          <div class="agent-info">
+            <h4>RAGAgent</h4>
+            <p id="status-rag">Idle</p>
+          </div>
+        </div>
+        
+        <div class="agent-node pending" id="node-comparison">
+          <div class="agent-dot">C</div>
+          <div class="agent-info">
+            <h4>ComparisonAgent</h4>
+            <p id="status-comparison">Idle (Conditional)</p>
+          </div>
+        </div>
+        
+        <div class="agent-node pending" id="node-summary">
+          <div class="agent-dot">S</div>
+          <div class="agent-info">
+            <h4>SummaryAgent</h4>
+            <p id="status-summary">Idle</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- Main Panel Area -->
+    <main class="main-content">
+      
+      <!-- Tabs Headers -->
+      <nav class="tabs-header">
+        <button class="tab-link active" data-tab="analytics">
+          <i data-lucide="line-chart" style="width: 14px; vertical-align: middle; margin-right: 6px;"></i> Analytics & Synthesis
+        </button>
+        <button class="tab-link" data-tab="evaluation">
+          <i data-lucide="check-square" style="width: 14px; vertical-align: middle; margin-right: 6px;"></i> RAG Evaluation Checkpoint
+        </button>
+        <button class="tab-link" data-tab="finetuning">
+          <i data-lucide="cpu" style="width: 14px; vertical-align: middle; margin-right: 6px;"></i> Fine-Tuning Design
+        </button>
+      </nav>
+      
+      <!-- Tab Contents -->
+      <div class="tab-content">
+        
+        <!-- Tab 1: Analytics & Narrative -->
+        <section class="tab-panel active" id="tab-analytics">
+          <div class="dashboard-grid">
+            
+            <!-- Left Side: Narrative and Charts -->
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+              
+              <!-- Executive Narrative Synthesizer Card -->
+              <div class="glass-card narrative-box">
+                <h2 class="card-title">
+                  <i data-lucide="file-text" style="color: var(--primary);"></i> Executive Narrative Answer
+                </h2>
+                <div id="narrativeOutput" class="narrative-content">
+                  <div class="narrative-placeholder">
+                    Submit a survey analysis question on the sidebar to generate a narrative response grounded in data and business context.
+                  </div>
+                </div>
+                
+                <div id="insightsContainer" style="display: none;">
+                  <span class="section-title">Key Strategic Insights</span>
+                  <div class="insights-list" id="insightsList"></div>
+                </div>
+              </div>
+              
+              <!-- Charts Grid -->
+              <div class="glass-card">
+                <h2 class="card-title">
+                  <i data-lucide="bar-chart-3" style="color: var(--secondary);"></i> Survey Analytics Breakdown
+                </h2>
+                <div class="charts-grid">
+                  <div class="chart-wrapper">
+                    <canvas id="csatChart"></canvas>
+                  </div>
+                  <div class="chart-wrapper">
+                    <canvas id="themesChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Right Side: KPIs, Comparisons, Sources -->
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+              
+              <!-- KPIs Box -->
+              <div class="glass-card">
+                <h2 class="card-title">
+                  <i data-lucide="activity" style="color: var(--accent);"></i> Survey KPI Metrics
+                </h2>
+                <div class="kpi-row">
+                  <div class="kpi-card">
+                    <span class="kpi-value" id="kpi-csat">N/A</span>
+                    <span class="kpi-label">CSAT Score</span>
+                  </div>
+                  <div class="kpi-card">
+                    <span class="kpi-value" id="kpi-rating">N/A</span>
+                    <span class="kpi-label">Avg Rating</span>
+                  </div>
+                  <div class="kpi-card">
+                    <span class="kpi-value" id="kpi-total">N/A</span>
+                    <span class="kpi-label">Volume</span>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Comparison Shifts Box -->
+              <div class="glass-card" id="comparisonCard" style="display: none;">
+                <h2 class="card-title">
+                  <i data-lucide="git-compare" style="color: var(--secondary);"></i> MoM Trend Comparison
+                </h2>
+                <div class="comparison-list" id="comparisonList"></div>
+              </div>
+              
+              <!-- Retrieved Sources Box -->
+              <div class="glass-card">
+                <h2 class="card-title">
+                  <i data-lucide="book-open" style="color: var(--primary);"></i> RAG Grounded Sources
+                </h2>
+                <div class="sources-list" id="sourcesList">
+                  <p class="narrative-placeholder" style="padding: 10px 0;">No active query context retrieved.</p>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        </section>
+        
+        <!-- Tab 2: RAG Evaluation Checkpoint -->
+        <section class="tab-panel" id="tab-evaluation">
+          <div class="eval-grid">
+            
+            <!-- Left Side: Evaluation Questions -->
+            <div class="eval-questions-list">
+              <span class="section-title">Select Evaluation Question</span>
+              <div class="eval-q-card active" data-qid="1">
+                <div class="eval-q-category">Q1: Direct Lookup</div>
+                <div class="eval-q-text">What is GreenLeaf Bistro's CSAT target and what happens when scores fall below it?</div>
+              </div>
+              <div class="eval-q-card" data-qid="2">
+                <div class="eval-q-category">Q2: Multi-Fact Retrieval</div>
+                <div class="eval-q-text">How does the restaurant handle food quality complaints and what is the typical wait time during peak hours?</div>
+              </div>
+              <div class="eval-q-card" data-qid="3">
+                <div class="eval-q-category">Q3: Cross-Section Retrieval</div>
+                <div class="eval-q-text">What sustainability practices does GreenLeaf follow and do they offer catering for corporate events?</div>
+              </div>
+            </div>
+            
+            <!-- Right Side: Details View -->
+            <div class="glass-card" style="overflow-y: auto;">
+              <div class="eval-details-panel" id="evalDetails">
+                <!-- Evaluation details loaded dynamically by JS -->
+                <div class="narrative-placeholder">Loading evaluation reports...</div>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+        
+        <!-- Tab 3: Fine-Tuning Design -->
+        <section class="tab-panel" id="tab-finetuning">
+          <div class="ft-grid">
+            
+            <!-- Left: Readme writeup -->
+            <div class="glass-card ft-writeup">
+              <h2 class="card-title">
+                <i data-lucide="file-text" style="color: var(--primary);"></i> Fine-Tuning Design Document
+              </h2>
+              
+              <h3>1. Data Strategy</h3>
+              <p><strong>Source:</strong> Sample 2-3 weeks of production traffic (~150K responses) already classified by GPT-4o as silver labels. Two human annotators review a stratified 3,000-example subset (375/category) to produce gold labels and measure GPT-4o's actual accuracy -- this becomes the eval set.</p>
+              <p><strong>Training set:</strong> ~5K gold-validated + ~15K high-confidence silver labels (logprobs > 0.95 or unanimous across 2 inference passes). <strong>Total: ~20K examples.</strong> For an 8-class task, 1-2K per class yields strong convergence. Format: standardized chat-template JSONL with the survey response as input and category label as output.</p>
+
+              <h3>2. Model & Technique Selection</h3>
+              <p><strong>Base model:</strong> Mistral-7B-Instruct-v0.3 or Llama-3.1-8B-Instruct. Both have strong instruction-following baselines and are commercially permissive. 7-8B is the sweet spot: large enough for nuanced text understanding, small enough for fast inference on a single GPU.</p>
+              <p><strong>Technique:</strong> QLoRA (4-bit NormalFloat + LoRA rank 16, alpha 32). Keeps GPU memory under 16GB during training, trains only ~0.1% of parameters, and achieves within 1% of full fine-tune accuracy for classification tasks. Full FT is overkill; standard LoRA wastes VRAM loading the base in fp16.</p>
+
+              <h3>3. Training Pipeline</h3>
+              <p>Axolotl for config-driven QLoRA training (wraps PEFT + HF Trainer). Single A10G GPU, 3 epochs, batch 8 with gradient accumulation 4, cosine scheduler. ~45 min wall time. Checkpoints pushed to private HF Hub repo. Tracking via Weights & Biases.</p>
+
+              <h3>4. Evaluation</h3>
+              <p><strong>Metrics:</strong> Macro F1 (accounts for class imbalance), per-class precision/recall, and confusion matrix against the 3K gold eval set. Also track latency p50/p99 and cost per classification.</p>
+              <p><strong>Go/no-go:</strong> Macro F1 >= 0.92 (GPT-4o baseline ~0.95). No single class F1 below 0.85. If the fine-tuned model misses this, add targeted examples for weak classes and retrain. Shadow-deploy both models for 48 hours, logging disagreements for human review.</p>
+
+              <h3>5. Serving</h3>
+              <p>Deploy the adapter using vLLM with <code>--enable-lora</code>, which supports multiple LoRA adapters atop a single base model. The classification route passes <code>lora_name=survey-classifier-v1</code>; all other routes hit the base model unmodified -- <strong>zero disruption</strong>. The adapter is a ~30MB sidecar; swap atomically by loading a new version and updating the route alias. Projected cost: vLLM on a single A10G ($0.60/hr) handles ~50 req/s. At 10K/day, that's ~$14/day shared infrastructure with capacity for 400x growth.</p>
+
+              <h3>6. Future Proofing</h3>
+              <p>Pipeline is config-driven and schema-agnostic. Data uses generic chat format; categories live in the system prompt, not code. Retraining: update prompt, supply data, re-run Axolotl config. Base model swaps = one YAML field. CI triggers retraining on new data, runs eval, blocks deployment if metrics regress. Adapter registry (HF Hub + model cards) provides lineage tracking.</p>
+
+              <!-- Interactive Live Classifier Demo -->
+              <div class="interactive-tester" style="margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border-color);">
+                <h3 style="display: flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; color: var(--text-bright);">
+                  <i data-lucide="terminal" style="color: var(--accent); width: 18px; height: 18px;"></i>
+                  Live Fine-Tuned Model Tester
+                </h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
+                  Submit a raw survey response to classify it in real-time using the running QLoRA fine-tuned model adapter.
+                </p>
+                
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                  <input type="text" id="testFeedbackInput" placeholder="e.g., Wait time was absolutely awful, took 45 minutes to get our food!" 
+                         style="flex: 1; padding: 10px 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); border-radius: 6px; color: var(--text-bright); font-family: 'Outfit', sans-serif; font-size: 0.88rem; outline: none; transition: border-color 0.2s;" />
+                  <button id="btnTestClassifier" class="btn-submit" style="margin: 0; padding: 10px 18px; border-radius: 6px; display: flex; align-items: center; gap: 6px; font-size: 0.88rem; cursor: pointer; border: none; background: var(--accent); color: var(--bg-dark); font-weight: 600;">
+                    <i data-lucide="play" style="width: 14px; height: 14px;"></i> Classify
+                  </button>
+                </div>
+                
+                <div id="testResultBox" style="display: none; padding: 14px; border-radius: 6px; background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color);">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <span style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">Predicted Category</span>
+                    <span id="testResultSource" style="font-size: 0.7rem; padding: 2px 6px; border-radius: 10px; background: rgba(99, 102, 241, 0.15); color: var(--primary); font-weight: 500;">Fine-tuned Adapter (Active)</span>
+                  </div>
+                  <div id="testResultVal" style="font-size: 1.1rem; font-weight: 700; color: var(--accent); font-family: 'Space Grotesk', sans-serif;">Positive - Food Quality</div>
+                  <div style="display: flex; gap: 16px; margin-top: 8px; font-size: 0.75rem; color: var(--text-muted);">
+                    <span>Confidence: <strong id="testResultConf" style="color: var(--text-bright);">98%</strong></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Right: Code view -->
+            <div class="glass-card ft-code-card">
+              <h2 class="card-title">
+                <i data-lucide="code" style="color: var(--secondary);"></i> Fine-Tuning Code Scripts (Plus+)
+              </h2>
+              <div class="code-tabs">
+                <button class="code-tab-btn active" data-file="curate_dataset.py">curate_dataset.py</button>
+                <button class="code-tab-btn" data-file="train_lora.py">train_lora.py</button>
+                <button class="code-tab-btn" data-file="serve_lora.py">serve_lora.py</button>
+              </div>
+              <pre class="code-viewer" id="codeViewer">Loading script...</pre>
+            </div>
+            
+          </div>
+        </section>
+        
+      </div>
+    </main>
+  </div>
+  
+  <script src="/static/app.js"></script>
+</body>
+</html>
